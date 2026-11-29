@@ -9,6 +9,7 @@ import {
   CaseStats,
   Chips,
   MetaLink,
+  ProjectsLink,
 } from "@/components/case-study/case-parts";
 
 const STAGE = [
@@ -223,9 +224,7 @@ export function SosMacCase() {
             <Link className="crumb" href="/work/epost-design-system">
               ← ePost Design System
             </Link>
-            <Link className="big" href="/#projects">
-              All projects →
-            </Link>
+            <ProjectsLink className="big">All projects →</ProjectsLink>
           </div>
         </div>
       </main>

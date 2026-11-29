@@ -1,7 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { PROJECTS_HREF } from "@/components/layout/nav-links";
 import { ExtLink } from "@/components/ui/ext-link";
+
+/** "All projects" back to home: one link per reading, the other one is hidden by CSS. */
+export function ProjectsLink({ className, children }: { className: string; children: ReactNode }) {
+  return (
+    <>
+      <Link className={className} href={PROJECTS_HREF.ios} data-only="ios">
+        {children}
+      </Link>
+      <Link className={className} href={PROJECTS_HREF.ai} data-only="ai">
+        {children}
+      </Link>
+    </>
+  );
+}
 
 export interface MetaItem {
   label: string;
@@ -20,9 +35,7 @@ export function CaseHero({ kicker, title, lead, badge, meta }: CaseHeroProps) {
   return (
     <section className="cs-hero">
       <div className="wrap" data-enter>
-        <Link className="crumb" href="/#projects">
-          ← All projects
-        </Link>
+        <ProjectsLink className="crumb">← All projects</ProjectsLink>
         <p className="label" style={{ marginTop: "var(--space-5)" }}>
           {kicker}
         </p>

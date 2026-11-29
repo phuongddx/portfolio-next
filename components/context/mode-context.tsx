@@ -66,7 +66,8 @@ export function ModeProvider({ children }: ModeProviderProps) {
     setModeState(initial);
     // MODE_SCRIPT already set this before paint; keep the two in step.
     document.documentElement.dataset.mode = initial;
-    if (initial !== "ios") document.title = TITLES[initial];
+    // The mode titles belong to the home page; case studies keep their own title.
+    if (initial !== "ios" && window.location.pathname === "/") document.title = TITLES[initial];
 
     setMounted(true);
   }, []);

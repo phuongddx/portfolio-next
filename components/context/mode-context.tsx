@@ -8,15 +8,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { MODE_STORAGE_KEY as STORAGE_KEY } from "@/components/context/mode-script";
 
 export type Mode = "ios" | "ai";
 
 const ALLOWED_MODES: readonly Mode[] = ["ios", "ai"];
-const STORAGE_KEY = "portfolio-mode";
 
 const TITLES: Record<Mode, string> = {
-  ios: "iOS Software Engineer | Doan Duy Phuong",
-  ai: "AI-Driven Developer | Doan Duy Phuong",
+  ios: "iOS Engineer | Doan Duy Phuong",
+  ai: "AI Platform Engineer | Doan Duy Phuong",
 };
 
 function isValidMode(value: unknown): value is Mode {
@@ -49,14 +49,25 @@ export function ModeProvider({ children }: ModeProviderProps) {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const urlMode = params.get("mode");
-    const stored = localStorage.getItem(STORAGE_KEY);
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      stored = null;
+    }
 
     // URL param takes precedence, validated against allowlist
+    let initial: Mode = "ios";
     if (urlMode && isValidMode(urlMode)) {
-      setModeState(urlMode);
+      initial = urlMode;
     } else if (stored && isValidMode(stored)) {
-      setModeState(stored);
+      initial = stored;
     }
+    setModeState(initial);
+    // MODE_SCRIPT already set this before paint; keep the two in step.
+    document.documentElement.dataset.mode = initial;
+    // The mode titles belong to the home page; case studies keep their own title.
+    if (initial !== "ios" && window.location.pathname === "/") document.title = TITLES[initial];
 
     setMounted(true);
   }, []);
@@ -65,7 +76,12 @@ export function ModeProvider({ children }: ModeProviderProps) {
     if (!isValidMode(next)) return;
 
     setModeState(next);
-    localStorage.setItem(STORAGE_KEY, next);
+    document.documentElement.dataset.mode = next;
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Private mode: the choice still applies for this visit.
+    }
 
     // Update URL without reload
     const url = new URL(window.location.href);

@@ -1,43 +1,29 @@
 import type { Config } from "tailwindcss";
 
-// Every colour and size here points at a CSS custom property in src/app/globals.css.
+// Components use the Build Sheet classes in src/app/globals.css. These utilities point at the
+// same CSS custom properties (tokens), so any Tailwind class follows the light and dark themes.
 const config: Config = {
-  content: [
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/app/**/*.{js,ts,jsx,tsx,mdx}", "./components/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
         ground: "var(--bg)",
         surface: "var(--surface)",
-        paper: "var(--paper)",
+        "surface-2": "var(--surface-2)",
         ink: "var(--ink)",
-        soft: "var(--muted)",
+        "ink-2": "var(--ink-2)",
+        "ink-3": "var(--ink-3)",
+        line: "var(--line)",
         accent: "var(--accent)",
-        "accent-ink": "var(--accent-ink)",
-        field: {
-          1: "var(--field-1)",
-          2: "var(--field-2)",
-          3: "var(--field-3)",
-          4: "var(--field-4)",
-        },
+        "accent-soft": "var(--accent-soft)",
       },
       fontFamily: {
-        text: ["var(--font-text)", "Times New Roman", "serif"],
-      },
-      fontSize: {
-        small: ["var(--step-small)", { lineHeight: "1.45" }],
-        body: ["var(--step-body)", { lineHeight: "1.5" }],
-        head: ["var(--step-head)", { lineHeight: "1.1", letterSpacing: "-0.026em" }],
-        display: ["var(--step-display)", { lineHeight: "1.05", letterSpacing: "-0.026em" }],
+        sans: ["var(--font-sans)"],
+        mono: ["var(--font-mono)"],
       },
       spacing: {
-        gutter: "var(--gutter)",
+        pad: "var(--pad)",
         section: "var(--section-gap)",
-      },
-      maxWidth: {
-        measure: "46ch",
       },
     },
   },

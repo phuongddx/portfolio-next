@@ -1,61 +1,63 @@
-import type { Metadata } from "next";
-import { STIX_Two_Text } from "next/font/google";
-import { MotionProvider } from "@/components/effects/motion-provider";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ModeProvider } from "@/components/context/mode-context";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
-import { RevealObserver } from "@/components/effects/reveal-observer";
+import { MODE_SCRIPT } from "@/components/context/mode-script";
+import { CONTACT } from "@/components/data/contact-data";
 import "./globals.css";
 
-const stix = STIX_Two_Text({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-text",
+const geistSans = localFont({
+  src: "./fonts/GeistVF.woff",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+  display: "swap",
+});
+
+const geistMono = localFont({
+  src: "./fonts/GeistMonoVF.woff",
+  variable: "--font-geist-mono",
+  weight: "100 900",
   display: "swap",
 });
 
 const siteUrl = "https://www.phuongddx.cc";
+const title = "iOS Engineer | Doan Duy Phuong";
+const description =
+  "iOS Engineer with 6+ years shipping production apps, including 2 years as a team lead. Based in Ho Chi Minh City, open to remote.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Software Engineer (iOS → AI Platform) | Doan Duy Phuong",
-  description:
-    "Software engineer with 6+ years shipping production apps, including 2 years as a team lead, now building LLM, retrieval, and agent systems on an internal AI platform.",
+  title,
+  description,
   keywords: [
-    "Software Engineer",
-    "AI Platform Engineer",
-    "LLM",
-    "Retrieval",
-    "AI Agents",
-    "MCP",
-    "Model Context Protocol",
     "iOS Engineer",
     "Swift",
     "SwiftUI",
-    "Python",
-    "FastAPI",
+    "UIKit",
+    "watchOS",
+    "macOS",
+    "Design Systems",
+    "MCP",
+    "AI Platform Engineer",
     "Ho Chi Minh City",
   ],
   authors: [{ name: "Doan Duy Phuong" }],
   creator: "Doan Duy Phuong",
   alternates: {
-    canonical: siteUrl,
+    canonical: "/",
   },
   openGraph: {
     type: "website",
     url: siteUrl,
     locale: "en_US",
-    title: "Software Engineer (iOS → AI Platform) | Doan Duy Phuong",
-    description:
-      "Software engineer with 6+ years shipping production apps, including 2 years as a team lead, now building LLM, retrieval, and agent systems.",
-    siteName: "Doan Duy Phuong — Software Engineer",
+    title: "Doan Duy Phuong, iOS Engineer",
+    description,
+    siteName: "Doan Duy Phuong — iOS Engineer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Software Engineer (iOS → AI Platform) | Doan Duy Phuong",
-    description:
-      "Software engineer with 6+ years shipping production apps, now building LLM, retrieval, and agent systems.",
+    title: "Doan Duy Phuong, iOS Engineer",
+    description,
   },
   robots: {
     index: true,
@@ -63,27 +65,33 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f6f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0e10" },
+  ],
+};
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Doan Duy Phuong",
-  jobTitle: "Software Engineer",
+  jobTitle: "iOS Engineer",
   url: siteUrl,
-  email: "95doanphuong@gmail.com",
-  sameAs: [
-    "https://linkedin.com/in/phuongddx/",
-    "https://github.com/phuongddx",
-  ],
+  email: CONTACT.email,
+  sameAs: [CONTACT.linkedin.href, CONTACT.github.href],
   knowsAbout: [
-    "LLM Systems",
-    "Retrieval",
-    "AI Agents",
-    "Model Context Protocol",
     "iOS Development",
     "Swift",
     "SwiftUI",
+    "UIKit",
+    "Design Systems",
+    "watchOS",
+    "macOS",
+    "Model Context Protocol",
+    "AI Agents",
     "Python",
-    "Java",
   ],
   address: {
     "@type": "PostalAddress",
@@ -98,31 +106,35 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={stix.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-mode="ios"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <script
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="antialiased">
-        <MotionProvider>
+      <body>
+        {/* Theme: saved choice ("portfolio-theme") > system setting, set before paint. */}
+        <ThemeProvider
+          attribute="data-theme"
+          storageKey="portfolio-theme"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
           <ModeProvider>
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
-            >
+            <a className="skip" href="#main">
               Skip to main content
             </a>
-            <Navbar />
-            <main id="main-content">{children}</main>
-            <Footer />
-            <RevealObserver />
+            {children}
           </ModeProvider>
-        </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
